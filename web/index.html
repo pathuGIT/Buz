@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buz - Java Runner</title>
+  <link rel="icon" href="logo-small.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="menu">
+      <button id="buz-button" data-menu="buz-menu" title="File menu" aria-label="File menu"><img src="logo.png" alt=""><span class="dot"></span></button>
+      <div id="buz-menu" class="panel" hidden>
+        <button id="reset">New</button>
+        <button id="open">Open <small>Ctrl+O</small></button>
+        <button id="save">Save <small>Ctrl+S</small></button>
+        <button id="save-as">Save As <small>Ctrl+Shift+S</small></button>
+        <button id="update">Update <span class="dot"></span></button>
+      </div>
+    </div>
+    <button id="run" class="action" title="Ctrl+Enter"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>Run</button>
+    <button id="stop" class="action" disabled><svg viewBox="0 0 12 12"><path d="M2 2h8v8H2z"/></svg>Stop</button>
+    <span id="file-name"></span>
+    <span class="space"></span>
+    <div class="menu">
+      <button data-menu="console-menu" title="Console position" aria-label="Console position">&#9707;</button>
+      <div id="console-menu" class="panel console-panel" hidden>
+        <button data-dock="top">Top</button>
+        <button data-dock="bottom">Bottom</button>
+        <button data-dock="right">Right</button>
+        <button id="toggle">Hide</button>
+      </div>
+    </div>
+  </header>
+  <main id="layout" class="top">
+    <section id="console">
+      <div class="bar">
+        <span id="status">Ready</span>
+        <button id="clear">Clear</button>
+      </div>
+      <pre id="output"></pre>
+      <input id="input" placeholder="Type program input here and press Enter" disabled autocomplete="off">
+    </section>
+    <div id="splitter"></div>
+    <div id="editor"></div>
+  </main>
+  <script src="vendor/vs/loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

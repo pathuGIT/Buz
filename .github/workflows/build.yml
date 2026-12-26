@@ -1,0 +1,28 @@
+# Builds Buz-Setup.exe from the source in this repository. SignPath only signs files built this way.
+name: Build installer
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '' }
+          ./installer/build.ps1 -Jdk $env:JAVA_HOME -Version $version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Buz-Setup
+          path: dist/Buz-Setup.exe
+      # After SignPath accepts the project, add their signing step here, using the
+      # organisation, project and policy names they give you.
