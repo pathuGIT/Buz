@@ -7,8 +7,8 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 
 ## Team roles
 
-- Committers and reviewers: TODO (link to the GitHub repository's collaborators)
-- Approvers: TODO (the repository owner)
+- Committers and reviewers: https://github.com/pathuGIT
+- Approvers: https://github.com/pathuGIT
 
 ## Privacy
 
