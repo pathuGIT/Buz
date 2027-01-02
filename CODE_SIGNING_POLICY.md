@@ -1,6 +1,6 @@
 # Code signing policy
 
-> Status: not signed yet. Apply to SignPath Foundation first; keep the line below once accepted.
+> Status: application pending. Buz is not signed yet.
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
 [SignPath Foundation](https://signpath.org/).
